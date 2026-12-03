@@ -1,0 +1,99 @@
+name: ChuriEssentials
+version: 1.1.0
+main: com.churiessentials.ChuriEssentials
+api-version: '1.21'
+loadbefore: [Essentials, EssentialsSpawn]
+description: Premium homes, spawn and warps with countdown
+commands:
+  home:
+    description: Open your homes menu
+    usage: /home [number]
+    aliases: [homes]
+    permission: churiessentials.home
+  sethome:
+    description: Set a home
+    usage: /sethome [number]
+    permission: churiessentials.home
+  delhome:
+    description: Delete a home
+    usage: /delhome <number>
+    permission: churiessentials.home
+  spawn:
+    description: Teleport to spawn
+    usage: /spawn
+    permission: churiessentials.spawn
+  setspawn:
+    description: Set the server spawn
+    usage: /setspawn
+    permission: churiessentials.setspawn
+  warp:
+    description: Open the warps menu or teleport to a warp
+    usage: /warp [name]
+    aliases: [warps]
+    permission: churiessentials.warp
+  setwarp:
+    description: Create or move a warp
+    usage: /setwarp <name>
+    permission: churiessentials.setwarp
+  delwarp:
+    description: Delete a warp
+    usage: /delwarp <name>
+    permission: churiessentials.delwarp
+  churiess:
+    description: ChuriEssentials admin command
+    usage: /churiess <reload|importwarps>
+    aliases: [ces]
+    permission: churiessentials.admin
+permissions:
+  churiessentials.home:
+    description: Use /home, /sethome, /delhome
+    default: true
+  churiessentials.spawn:
+    description: Use /spawn
+    default: true
+  churiessentials.setspawn:
+    description: Use /setspawn
+    default: op
+  churiessentials.warp:
+    description: Use /warp
+    default: true
+  churiessentials.setwarp:
+    description: Use /setwarp
+    default: op
+  churiessentials.delwarp:
+    description: Use /delwarp
+    default: op
+  churiessentials.admin:
+    description: Use /churiess
+    default: op
+  churiessentials.homes.1:
+    description: Unlocks 1 home slot
+    default: true
+  churiessentials.homes.2:
+    description: Unlocks 2 home slots
+    default: false
+  churiessentials.homes.3:
+    description: Unlocks 3 home slots
+    default: false
+  churiessentials.homes.4:
+    description: Unlocks 4 home slots
+    default: false
+  churiessentials.homes.5:
+    description: Unlocks 5 home slots
+    default: false
+  churiessentials.homes.6:
+    description: Unlocks 6 home slots
+    default: false
+  churiessentials.homes.all:
+    description: Unlocks all 6 home slots
+    default: false
+    children:
+      churiessentials.homes.1: true
+      churiessentials.homes.2: true
+      churiessentials.homes.3: true
+      churiessentials.homes.4: true
+      churiessentials.homes.5: true
+      churiessentials.homes.6: true
+  churiessentials.bypass.countdown:
+    description: Skip the teleport countdown
+    default: false

@@ -1,0 +1,175 @@
+# ChuriEssentials config. Text uses MiniMessage (gradients, hex colors).
+# After editing, run /churiess reload
+config-version: 2
+
+homes:
+  countdown-seconds: 5     # wait before a home teleport. 0 = instant
+  safe-teleport: true      # move the player to a safe spot if the home is blocked
+  blocked-worlds: []       # worlds where /sethome is not allowed, e.g. [world_nether]
+
+spawn:
+  countdown-seconds: 5     # wait before spawn teleport. 0 = instant
+
+warps:
+  countdown-seconds: 5     # wait before a warp teleport. 0 = instant
+  safe-teleport: true      # move the player to a safe spot if the warp is blocked
+
+teleport:
+  cancel-on-damage: true
+  safe-radius: 3
+  safe-vertical: 4
+
+sounds:
+  enabled: true
+  countdown-tick:
+    sound: "block.note_block.hat"
+    volume: 1.0
+    pitch: 1.5
+  teleport:
+    sound: "entity.enderman.teleport"
+    volume: 0.7
+    pitch: 1.0
+  home-set:
+    sound: "entity.player.levelup"
+    volume: 0.6
+    pitch: 1.5
+  home-deleted:
+    sound: "block.note_block.bass"
+    volume: 1.0
+    pitch: 0.6
+  cancelled:
+    sound: "block.note_block.bass"
+    volume: 0.8
+    pitch: 0.7
+  error:
+    sound: "entity.villager.no"
+    volume: 0.7
+    pitch: 1.0
+  gui-open:
+    sound: "ui.button.click"
+    volume: 0.7
+    pitch: 1.3
+  gui-click:
+    sound: "ui.button.click"
+    volume: 0.6
+    pitch: 1.0
+
+titles:
+  enabled: true
+  countdown:
+    title: "<gradient:#ff9a00:#ff2a6d><bold><seconds></bold></gradient>"
+    subtitle: "<gray>Teleporting to <white><place><gray>. Don't move!"
+  teleported:
+    title: "<gradient:#00ff87:#60efff><bold>TELEPORTED</bold></gradient>"
+    subtitle: "<gray>Welcome to <white><place>"
+
+gui:
+  title: "<gradient:#ff9a00:#ff2a6d><bold>Your Homes</bold></gradient>"
+  filler: BLACK_STAINED_GLASS_PANE
+  border:
+    - BLACK_STAINED_GLASS_PANE
+    - PURPLE_STAINED_GLASS_PANE
+    - MAGENTA_STAINED_GLASS_PANE
+    - PINK_STAINED_GLASS_PANE
+    - WHITE_STAINED_GLASS_PANE
+    - PINK_STAINED_GLASS_PANE
+    - MAGENTA_STAINED_GLASS_PANE
+    - PURPLE_STAINED_GLASS_PANE
+    - BLACK_STAINED_GLASS_PANE
+  # One item for each of the 6 homes when the home is set
+  home-materials:
+    - RED_BED
+    - ORANGE_BED
+    - YELLOW_BED
+    - LIME_BED
+    - CYAN_BED
+    - PURPLE_BED
+  empty-material: GRAY_STAINED_GLASS_PANE
+  locked-material: RED_STAINED_GLASS_PANE
+
+  set-name: "<gradient:#ffd86b:#ff9a00><bold>HOME <number></bold></gradient>"
+  set-lore:
+    - "<gray>World: <white><world>"
+    - "<gray>Location: <white><x>, <y>, <z>"
+    - ""
+    - "<dark_gray>» <green>Click to teleport"
+    - "<dark_gray>» <red>Shift + Right click to delete"
+  empty-name: "<gradient:#9aa0a6:#d0d4d8><bold>HOME <number> · EMPTY</bold></gradient>"
+  empty-lore:
+    - "<gray>This slot is free"
+    - ""
+    - "<dark_gray>» <green>Click to set a home here"
+  locked-name: "<gradient:#ff5f6d:#ff2a2a><bold>✖ HOME <number> · LOCKED</bold></gradient>"
+  locked-lore:
+    - "<gray>Unlock this home slot with a rank"
+    - ""
+    - "<dark_gray>A saved home in this slot stays safe"
+  info-name: "<gradient:#ffd86b:#ff9a00><bold><player></bold></gradient>"
+  info-lore:
+    - "<gray>Homes used: <white><used><dark_gray>/<white><total>"
+    - "<gray>Unlocked slots: <white><total>"
+
+warps-gui:
+  title: "<gradient:#00ff87:#60efff><bold>Server Warps</bold></gradient>"
+  overworld-material: GRASS_BLOCK
+  nether-material: NETHERRACK
+  end-material: END_STONE
+  missing-material: BARRIER
+  info-material: COMPASS
+  warp-name: "<gradient:#00ff87:#60efff><bold><name></bold></gradient>"
+  warp-lore:
+    - "<gray>World: <white><world>"
+    - "<gray>Location: <white><x>, <y>, <z>"
+    - ""
+    - "<dark_gray>» <green>Click to teleport"
+  info-name: "<gradient:#ffd86b:#ff9a00><bold>Warps</bold></gradient>"
+  info-lore:
+    - "<gray>Total warps: <white><count>"
+    - "<gray>Page: <white><page><dark_gray>/<white><pages>"
+  prev-name: "<yellow>« Previous page"
+  prev-lore:
+    - "<gray>Go to page <white><page>"
+  next-name: "<yellow>Next page »"
+  next-lore:
+    - "<gray>Go to page <white><page>"
+
+messages:
+  prefix: "<gradient:#ff9a00:#ff2a6d><bold>ChuriEssentials</bold></gradient> <dark_gray>»</dark_gray> "
+  label-spawn: "Spawn"
+  label-warp: "Warp"
+  player-only: "<red>Only players can use this command."
+  usage-home: '<red>Usage: <white>/home [number]'
+  usage-sethome: '<red>Usage: <white>/sethome [number]'
+  usage-delhome: '<red>Usage: <white>/delhome \<number>'
+  usage-admin: '<red>Usage: <white>/churiess <reload|importwarps>'
+  usage-warp: '<red>Usage: <white>/warp [name]'
+  usage-setwarp: '<red>Usage: <white>/setwarp \<name>'
+  usage-delwarp: '<red>Usage: <white>/delwarp \<name>'
+  invalid-warp-name: "<red>Warp names can only use letters, numbers, - and _ (max 24 characters)."
+  warp-not-found: "<red>Warp <white><name> <red>does not exist."
+  warp-set: "<green>Warp <white><name> <green>created at your location."
+  warp-moved: "<green>Warp <white><name> <green>moved to your location."
+  warp-deleted: "<red>Warp <white><name> <red>deleted."
+  no-warps: "<gray>There are no warps yet."
+  import-done: "<green>Imported <white><count> <green>warps from EssentialsX. <gray>(<skipped> skipped)"
+  import-none: "<red>No EssentialsX warps found in plugins/Essentials/warps."
+  invalid-number: "<red>Enter a home number from 1 to 6."
+  home-locked: "<red>Home <white><number> <red>is locked. <gray>Unlock it with a rank."
+  no-homes-unlocked: "<red>You don't have any home slots."
+  home-not-set: "<red>Home <white><number> <red>is not set."
+  no-free-slot: "<red>All your homes are used. <gray>Use <white>/sethome [number] <gray>to replace one."
+  home-set: "<green>Home <white><number> <green>set at <white><x>, <y>, <z><green>."
+  home-deleted: "<red>Home <white><number> <red>deleted."
+  home-blocked-world: "<red>You can't set a home in this world."
+  save-failed: "<red>Could not save your homes. Tell an admin."
+  spawn-set: "<green>Spawn set at <white><x>, <y>, <z> <green>in <white><world><green>."
+  world-missing: "<red>That world is not loaded."
+  already-teleporting: "<red>You are already teleporting."
+  countdown-start: "<gray>Teleporting to <white><place> <gray>in <yellow><seconds>s<gray>. Don't move!"
+  countdown-actionbar: "<gradient:#00ff87:#60efff><bar_full></gradient><dark_gray><bar_empty></dark_gray> <gray>Teleporting in <white><bold><seconds>s</bold>"
+  cancelled-moved: "<red>Teleport cancelled because you moved."
+  cancelled-damage: "<red>Teleport cancelled because you took damage."
+  teleported: "<green>Teleported to <white><place><green>."
+  unsafe: "<red>Teleport cancelled: <white><place> <red>is blocked and no safe spot was found nearby."
+  teleport-failed: "<red>Teleport failed. Try again."
+  reloaded: "<green>ChuriEssentials config reloaded."
